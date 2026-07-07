@@ -1,0 +1,228 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #fff;
+}
+
+.layout-principal {
+    display: grid;
+    grid-template-areas: 
+        "cabecalho cabecalho"
+        "menu conteudo"
+        "rodape rodape";
+    grid-template-columns: 280px 1fr;
+    grid-template-rows: 60px 1fr 120px;
+    min-height: 100vh;
+}
+
+/* Cabecalho */
+.cabecalho {
+    grid-area: cabecalho;
+    background-color: #1a1a2e; /* Roxo escuro/Azul marinho profundo conforme video */
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+/* Menu Lateral */
+.menu-lateral {
+    grid-area: menu;
+    background-color: #ffffff;
+    padding: 20px 0;
+    border-right: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.menu-lateral .logo {
+    width: 180px;
+    margin-bottom: 30px;
+}
+
+.menu-lateral ul {
+    list-style: none;
+    width: 100%;
+}
+
+.menu-lateral ul li {
+    width: 100%;
+}
+
+.menu-lateral ul li a {
+    text-decoration: none;
+    color: #1a1a2e;
+    font-size: 1.3rem;
+    font-weight: 600;
+    display: block;
+    padding: 15px 40px;
+    transition: all 0.3s;
+}
+
+.menu-lateral ul li a:hover {
+    background-color: #f8f8f8;
+    color: #831dd6;
+}
+
+/* Conteudo */
+.conteudo-principal {
+    grid-area: conteudo;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+/* Rodape */
+.rodape {
+    grid-area: rodape;
+    background-color: #f7d117; /* Amarelo vibrante conforme video */
+    padding: 0 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #1a1a2e;
+}
+
+.rodape-info {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.rodape-redes {
+    display: flex;
+    gap: 25px;
+}
+
+.rodape-redes img {
+    width: 60px;
+    height: 60px;
+    
+}
+
+/* Estilos de Paginas Especificas */
+
+/* Home */
+.home-busca-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.home-busca-container label {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.home-busca-container input {
+    flex: 1;
+    max-width: 600px;
+    padding: 15px;
+    border: 2px solid #1a1a2e;
+    border-radius: 8px;
+    font-size: 1.1rem;
+}
+
+.home-destaque {
+    text-align: center;
+}
+
+.home-destaque img {
+    max-width: 80%;
+    border-radius: 20px;
+}
+
+/* Sobre (ANL) */
+.sobre-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.sobre-texto-box {
+    background-color: #1a1a2e;
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
+
+.sobre-imagens-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sobre-imagens-col img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+/* Produtos Grid */
+.grid-produtos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.item-produto {
+    background-color: #e0e0e0; /* Quadrados cinzas conforme video */
+    aspect-ratio: 1/1;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Formularios (Cadastro/Contato) */
+.form-box {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.campo-roxo {
+    background-color: #1a1a2e;
+    color: white;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    width: 100%;
+    border: none;
+    font-size: 1.1rem;
+}
+
+.campo-roxo::placeholder {
+    color: #ccc;
+}
+
+.botao-grande {
+    background-color: #1a1a2e;
+    color: white;
+    padding: 20px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+    .layout-principal {
+        grid-template-columns: 200px 1fr;
+    }
+}
